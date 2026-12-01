@@ -45,7 +45,8 @@ html.mf-lock { overflow: hidden; }
 }
 .mf-header__start { display: flex; align-items: center; gap: 150px; }
 .mf-logo { display: block; line-height: 0; }
-.mf-logo img { height: 74px !important; max-height: none !important; width: auto !important; max-width: none !important; display: block; object-fit: contain; }
+.mf-logo { margin: -20px 0; }
+.mf-logo img { height: 140px !important; max-height: none !important; width: auto !important; max-width: none !important; display: block; object-fit: contain; }
 .mf-nav { display: flex; align-items: center; gap: 30px; }
 .mf-nav__link {
   position: relative; display: inline-flex; align-items: center; gap: 4px;
@@ -124,7 +125,7 @@ html.mf-lock { overflow: hidden; }
 .mf-banner__content {
   position: absolute; top: calc(var(--u) * 42); right: calc(var(--u) * 53);
   width: calc(var(--u) * 700);
-  display: flex; flex-direction: column; align-items: flex-end; text-align: right;
+  display: flex; flex-direction: column; align-items: flex-start; text-align: right;
 }
 .mf-eyebrow { display: flex; align-items: center; gap: calc(var(--u) * 15); direction: ltr; }
 .mf-banner__content .mf-eyebrow { width: 100%; justify-content: space-between; }
@@ -167,7 +168,7 @@ html.mf-lock { overflow: hidden; }
 .mf-cat:hover .mf-cat__img img { transform: scale(1.05); }
 .mf-cat__name {
   margin-top: calc(var(--u) * 25); max-width: calc(var(--u) * 175);
-  font-size: calc(var(--u) * 32); font-weight: 700; line-height: 1; text-align: center; color: var(--mf-green);
+  font-size: calc(var(--u) * 32); font-weight: 700; line-height: 1.12; text-align: center; color: var(--mf-green);
 }
 
 /* product sections */
@@ -288,7 +289,8 @@ html.mf-lock { overflow: hidden; }
   .mf-burger, .mf-login-sm { display: inline-flex; }
   .mf-burger { background: none; border: 0; padding: 0; color: #000; cursor: pointer; }
   .mf-header__start { gap: 14px; }
-  .mf-logo img { height: 52px; }
+  .mf-logo { margin: -12px 0; }
+  .mf-logo img { height: 96px !important; }
   .mf-actions { gap: 16px; }
 
   /* grids */
