@@ -375,11 +375,11 @@
       '<footer class="mf-footer" dir="rtl">' +
         '<div class="mf-footer__in">' +
           '<div class="mf-footer__cols">' +
-            '<div class="mf-footer__col"><h4>الرئيسية</h4><ul>' +
+            '<div class="mf-footer__col"><h4>الرئيسية</h4><ul class="mf-links">' +
               li(url(''), 'منتجات مميزة') + li(url('orders'), 'طلباتي') +
               li(url('offers'), 'عروض تنتهي قريبا') + li(url('') + '#mf-new', 'وصل حديثا') +
             '</ul></div>' +
-            '<div class="mf-footer__col"><h4>روابط مهمة</h4><ul>' +
+            '<div class="mf-footer__col"><h4>روابط مهمة</h4><ul class="mf-links">' +
               li(url('') + '#mf-cats', 'الاقسام') + li(url('offers'), 'التخفيضات') +
               li(url(CATS.best.path), 'الاكثر مبيعا') + li(support, 'الدعم الفنى') +
             '</ul></div>' +
