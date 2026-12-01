@@ -81,9 +81,6 @@
     if (document.querySelector('.mf-header')) return;
     var logo = cfg('store.logo', '');
     var name = cfg('store.name', 'Mi Flord Boutique');
-    var guest = true;
-    try { guest = S().config.isGuest(); } catch (e) {}
-
     var catLinks = Object.keys(CATS).map(function (k) {
       return '<a href="' + esc(url(CATS[k].path)) + '">' + esc(CATS[k].name) + '</a>';
     }).join('');
@@ -96,25 +93,16 @@
             '<a class="mf-logo" href="' + esc(url('')) + '" aria-label="' + esc(name) + '">' +
               (logo ? '<img src="' + esc(logo) + '" alt="' + esc(name) + '">' : esc(name)) +
             '</a>' +
-            '<nav class="mf-nav">' +
-              '<a class="mf-nav__link' + (isHome() ? ' is-active' : '') + '" href="' + esc(url('')) + '">الرئيسية</a>' +
-              '<div class="mf-dd">' +
-                '<button type="button" class="mf-nav__link">الاقسام ' + IC.chev + '</button>' +
-                '<div class="mf-dd__menu">' + catLinks + '</div>' +
-              '</div>' +
-              '<a class="mf-nav__link" href="' + esc(url('') + '#mf-new') + '">جديد ' + IC.chev + '</a>' +
-              '<a class="mf-nav__link" href="' + esc(url('offers')) + '">العروض ' + IC.chev + '</a>' +
-            '</nav>' +
           '</div>' +
+            '<nav class="mf-nav">' + Object.keys(CATS).map(function (k) {
+              var on = location.pathname.indexOf('/c' + CATS[k].id) > -1;
+              return '<a class="mf-nav__link' + (on ? ' is-active' : '') + '" href="' + esc(url(CATS[k].path)) + '">' + esc(CATS[k].name) + '</a>';
+            }).join('') + '</nav>' +
           '<div class="mf-actions">' +
             '<button type="button" class="mf-icon mf-search-btn" aria-label="بحث">' + IC.search + '</button>' +
             '<a class="mf-icon mf-hide-sm" href="' + esc(url('wishlist')) + '" aria-label="المفضلة">' + IC.heart + '</a>' +
             '<a class="mf-icon mf-cart" href="' + esc(url('cart')) + '" aria-label="السلة">' + IC.bag +
               '<span class="mf-badge">' + toArabicDigits(0) + '</span></a>' +
-            (guest
-              ? '<button type="button" class="mf-login">تسجيل الدخول</button>'
-              : '<a class="mf-login" href="' + esc(url('profile')) + '">حسابي</a>') +
-            '<button type="button" class="mf-icon mf-login-sm" aria-label="حسابي">' + IC.user + '</button>' +
           '</div>' +
         '</div>' +
       '</header>'
@@ -127,10 +115,7 @@
             (logo ? '<img src="' + esc(logo) + '" alt="">' : '') +
             '<button type="button" class="mf-drawer__close" aria-label="إغلاق">' + IC.close + '</button>' +
           '</div>' +
-          '<a href="' + esc(url('')) + '">الرئيسية</a>' +
           '<div class="mf-drawer__title">الاقسام</div>' + catLinks +
-          '<a href="' + esc(url('') + '#mf-new') + '">جديد</a>' +
-          '<a href="' + esc(url('offers')) + '">العروض</a>' +
           '<a href="' + esc(url('wishlist')) + '">المفضلة</a>' +
         '</div>' +
       '</div>'
@@ -147,21 +132,11 @@
       try { S().event.dispatch('login::open'); return; } catch (e) {}
       location.href = url('profile');
     }
-    h.querySelectorAll('button.mf-login, .mf-login-sm').forEach(function (b) {
-      b.addEventListener('click', function () {
-        if (guest) login(); else location.href = url('profile');
-      });
-    });
     h.querySelector('.mf-search-btn').addEventListener('click', function () {
       var s = document.querySelector('salla-search');
       if (s && s.open) { s.open(); return; }
       location.href = url('search');
     });
-    var dd = h.querySelector('.mf-dd');
-    dd.querySelector('button').addEventListener('click', function (e) {
-      e.stopPropagation(); dd.classList.toggle('is-open');
-    });
-    document.addEventListener('click', function () { dd.classList.remove('is-open'); });
     function setDrawer(open) {
       drawer.classList.toggle('is-open', open);
       drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
