@@ -168,7 +168,7 @@ html.mf-lock { overflow: hidden; }
 .mf-cat:hover .mf-cat__img img { transform: scale(1.05); }
 .mf-cat__name {
   margin-top: calc(var(--u) * 25); max-width: calc(var(--u) * 175);
-  font-size: calc(var(--u) * 32); font-weight: 700; line-height: 1.12; text-align: center; color: var(--mf-green);
+  font-size: calc(var(--u) * 32); font-weight: 700; line-height: 1.3; text-align: center; color: var(--mf-green);
 }
 
 /* product sections */

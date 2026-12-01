@@ -6,14 +6,13 @@ Custom header, homepage sections (hero, categories, product sections, banners, s
 
 **CSS:**
 ```css
-@import url('https://cdn.jsdelivr.net/gh/Ahmed-Shoman/miflord@main/miflord.css');
+@import url('https://cdn.jsdelivr.net/gh/Ahmed-Shoman/miflord@COMMIT/miflord.css');
 ```
 
 **JavaScript:**
 ```js
-(function(){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/Ahmed-Shoman/miflord@main/miflord.js';s.defer=true;document.head.appendChild(s);})();
+(function(){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/Ahmed-Shoman/miflord@COMMIT/miflord.js';s.defer=true;document.head.appendChild(s);})();
 ```
 
-After pushing changes, purge the jsDelivr cache:
-- https://purge.jsdelivr.net/gh/Ahmed-Shoman/miflord@main/miflord.css
-- https://purge.jsdelivr.net/gh/Ahmed-Shoman/miflord@main/miflord.js
+Replace `COMMIT` with the short hash of the latest commit (pinned URLs never go stale in the jsDelivr cache).
+After every update: push, then change the hash in both Salla fields.
