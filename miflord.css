@@ -240,7 +240,7 @@ html.mf-lock { overflow: hidden; }
 .mf-home::after { content: ''; display: block; height: calc(var(--u) * 160); }
 
 /* ============ simple layout (Figma node 1-2) ============ */
-.mf-logo-hero { width: 100%; aspect-ratio: 1752 / 986; overflow: hidden; }
+.mf-logo-hero { width: 100%; aspect-ratio: 1920 / 1081; overflow: hidden; }
 .mf-logo-hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .mf-home--simple .mf-products { padding-top: calc(var(--u) * 136); }
 .mf-home--simple .mf-logo-hero + .mf-products { padding-top: calc(var(--u) * 131); }
