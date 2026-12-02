@@ -384,3 +384,12 @@ html.mf-lock { overflow: hidden; }
   .mf-grid { gap: 22px; padding: 0 32px; }
   .mf-cat { flex-basis: 150px; }
 }
+
+/* ============ category / listing pages ============ */
+/* hide wishlist heart + quick-view eye on theme product cards */
+custom-salla-product-card .s-product-card-wishlist-btn,
+.s-product-card-entry .s-product-card-wishlist-btn,
+custom-salla-product-card .quike-view,
+.s-product-card-entry .quike-view { display: none !important; }
+/* hide sort + grid/list toolbar above the products */
+.main-content > div:has(#product-filter) { display: none !important; }
