@@ -10,6 +10,10 @@
   // 'simple' = Figma node 1-2 (logo hero + 4 product sections); 'full' = node 45-1231
   var LAYOUT = 'simple';
   var CDN = 'https://cdn.jsdelivr.net/gh/Ahmed-Shoman/miflord@main/';
+  try {
+    var me = document.currentScript || document.querySelector('script[src*="Ahmed-Shoman/miflord@"]');
+    if (me && me.src) CDN = me.src.replace(/miflord\.js.*$/, '');
+  } catch (e) {}
   var IMG = CDN + 'images/';
 
   // Store categories (slug/cID) — taken from the store menu
