@@ -7,6 +7,8 @@
   if (window.__MF_LOADED__) return;
   window.__MF_LOADED__ = true;
 
+  // 'simple' = Figma node 1-2 (logo hero + 4 product sections); 'full' = node 45-1231
+  var LAYOUT = 'simple';
   var CDN = 'https://cdn.jsdelivr.net/gh/Ahmed-Shoman/miflord@main/';
   var IMG = CDN + 'images/';
 
@@ -280,6 +282,30 @@
     if (!main) return;
 
     var home = el('<div class="mf-home" dir="rtl"></div>');
+
+    if (LAYOUT === 'simple') {
+      home.classList.add('mf-home--simple');
+      home.appendChild(el(
+        '<section class="mf-logo-hero">' +
+          '<picture>' +
+            '<source media="(max-width: 767px)" srcset="' + IMG + 'hero-logo-m.webp">' +
+            '<img src="' + IMG + 'hero-logo.webp" alt="Mi Flord Boutique" fetchpriority="high">' +
+          '</picture>' +
+        '</section>'
+      ));
+      home.appendChild(productsSection('mf-best', 'الاكثر مبيعا',
+        { source: 'categories', source_value: [CATS.best.id], limit: 4 }, url(CATS.best.path)));
+      home.appendChild(productsSection('mf-new', 'وصل حديثا',
+        { source: 'latest', limit: 4 }, url('')));
+      home.appendChild(productsSection('mf-bouquets', 'باقات زهور طبيعية',
+        { source: 'categories', source_value: [CATS.bouquets.id], limit: 4 }, url(CATS.bouquets.path)));
+      home.appendChild(productsSection('mf-nvases', 'فازات طبيعية',
+        { source: 'categories', source_value: [CATS.naturalVases.id], limit: 4 }, url(CATS.naturalVases.path)));
+      bindCards(home);
+      main.prepend(home);
+      document.documentElement.classList.add('mf-home-on');
+      return;
+    }
 
     home.appendChild(heroBanner('mf-hero', 'hero.webp', 'hero-m.webp',
       'NATURAL BOUQUETS',
